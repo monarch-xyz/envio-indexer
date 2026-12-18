@@ -8,7 +8,6 @@ import type {
   Morpho_CreateMarket,
   Morpho_EnableIrm,
   Morpho_EnableLltv,
-  Morpho_FlashLoan,
   Morpho_IncrementNonce,
   Morpho_Liquidate,
   Morpho_Repay,
@@ -45,7 +44,6 @@ type EventContext = {
   Morpho_CreateMarket: { set: (entity: Morpho_CreateMarket) => void };
   Morpho_EnableIrm: { set: (entity: Morpho_EnableIrm) => void };
   Morpho_EnableLltv: { set: (entity: Morpho_EnableLltv) => void };
-  Morpho_FlashLoan: { set: (entity: Morpho_FlashLoan) => void };
   Morpho_IncrementNonce: { set: (entity: Morpho_IncrementNonce) => void };
   Morpho_Liquidate: { set: (entity: Morpho_Liquidate) => void };
   Morpho_Repay: { set: (entity: Morpho_Repay) => void };
@@ -206,28 +204,6 @@ export function trackEnableLltv(
     txHash: event.transaction.hash,
   };
   context.Morpho_EnableLltv.set(entity);
-}
-
-export function trackFlashLoan(
-  event: {
-    chainId: number;
-    block: { number: number; timestamp: number };
-    logIndex: number;
-    transaction: { hash: string };
-    params: { caller: string; token: string; assets: bigint };
-  },
-  context: EventContext
-) {
-  const entity: Morpho_FlashLoan = {
-    id: eventId(event.chainId, event.block.number, event.logIndex),
-    caller: event.params.caller,
-    token: event.params.token,
-    assets: event.params.assets,
-    timestamp: BigInt(event.block.timestamp),
-    chainId: event.chainId,
-    txHash: event.transaction.hash,
-  };
-  context.Morpho_FlashLoan.set(entity);
 }
 
 export function trackIncrementNonce(

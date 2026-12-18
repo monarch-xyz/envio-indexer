@@ -11,7 +11,6 @@ import {
   trackCreateMarket,
   trackEnableIrm,
   trackEnableLltv,
-  trackFlashLoan,
   trackIncrementNonce,
   trackLiquidate,
   trackRepay,
@@ -245,13 +244,6 @@ indexer.onEvent(
   { contract: "Morpho", event: "EnableLltv" },
   async ({ event, context }) => {
     trackEnableLltv(event, context);
-  },
-);
-
-indexer.onEvent(
-  { contract: "Morpho", event: "FlashLoan" },
-  async ({ event, context }) => {
-    trackFlashLoan(event, context);
   },
 );
 
